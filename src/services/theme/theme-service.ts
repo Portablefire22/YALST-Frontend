@@ -1,4 +1,4 @@
-import {inject, Service} from '@angular/core';
+import {EventEmitter, inject, output, Service} from '@angular/core';
 import {DOCUMENT} from '@angular/core';
 import {LocalStorageService} from '../local-storage/local-storage-service';
 
@@ -11,6 +11,8 @@ export class ThemeService {
 
   private document: Document;
   private storage: LocalStorageService;
+
+  themeChanged = new EventEmitter<string>();
 
   constructor() {
     this.document = inject(DOCUMENT);
@@ -29,6 +31,7 @@ export class ThemeService {
     themeElement?.setAttribute("href", "/css/theme-" + this.Themes[index] + ".css");
     this.ThemeIndex = index;
     this.storage.setItem("theme", this.ThemeIndex);
+    this.themeChanged.emit(this.Themes[index]);
   }
 
   loadTheme() {

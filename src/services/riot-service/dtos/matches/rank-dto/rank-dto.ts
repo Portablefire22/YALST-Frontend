@@ -7,6 +7,8 @@ export class RankDto {
     this.wins = wins;
     this.losses = losses;
     this.leaguePoints = leaguePoints;
+    this.games = wins + losses;
+    this.totalLp = 0;
   }
   time: number;
   queueType: string;
@@ -15,10 +17,12 @@ export class RankDto {
   wins: number;
   losses: number;
   leaguePoints: number;
+  games: number;
+  totalLp: number;
 
   public static HighestRank(rank1: RankDto, rank2: RankDto): RankDto {
-    const total1 = (this.TierToNumber(rank1.tier) * 400) + ((rank1.rank - 1) * 100) + rank1.leaguePoints;
-    const total2 = (this.TierToNumber(rank2.tier) * 400) + ((rank2.rank - 1) * 100) + rank2.leaguePoints;
+    const total1 = RankDto.TotalLp(rank1);
+    const total2 = RankDto.TotalLp(rank2);
     return total1 >= total2? rank1 : rank2;
   }
 
@@ -27,22 +31,28 @@ export class RankDto {
     if (rank.tier == "Master" || rank.tier == "Grandmaster" || rank.tier == "Challenger") {
       return result;
     }
-
-    switch (rank.rank) {
-      case 1:
-        result += " IV";
-        break;
-      case 2:
-        result += " III";
-        break;
-      case 3:
-        result += " II";
-        break;
-      case 4:
-        result += " I";
-        break;
-    }
+    result += ` ${this.NumberToDivision(rank.rank)}`
     return result;
+  }
+
+  public static NumberToDivision(rank: number) : string {
+    switch (rank) {
+      case 1:
+        return "IV";
+      case 2:
+        return "III";
+      case 3:
+        return "II";
+      case 4:
+        return "I";
+    }
+    return "";
+  }
+
+  public static TotalLp(rank: RankDto): number {
+    let tier = this.TierToNumber(rank.tier);
+    if (tier > 7) tier = 7;
+    return (tier * 400) + ((rank.rank - 1) * 100) + rank.leaguePoints
   }
 
   private static TierToNumber(tier: string) : number {
@@ -70,4 +80,34 @@ export class RankDto {
     }
     return -1;
   }
+
+  private static NumberToTier(tier: number) : string {
+    switch (tier) {
+      case 0:
+        return "Iron";
+        case 1:
+          return "Bronze";
+          case 2:
+            return "Silver";
+            case 3:
+              return "Gold";
+              case 4:
+                return "Platinum";
+                case 5:
+                  return "Emerald";
+                  case 6:
+      return "Diamond";
+    }
+    return "Apex";
+  }
+
+  static TotalLpToString(totalLp: number) : string {
+    const tier = Math.floor(totalLp / 400);
+    let str = this.NumberToTier(tier);
+    const div = 1 + Math.floor((totalLp % 400) / 100);
+    if (str === "Apex") return str;
+    str += ` ${this.NumberToDivision(div)}`;
+    return str;
+  }
+
 }

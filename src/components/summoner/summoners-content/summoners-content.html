@@ -1,5 +1,8 @@
 
 <div class="summoner-content">
-  <app-champion-overview [summoner]="summoners()!"/>
+  <div>
+    <app-ranked-graph [rankHistory]="rankHistory()"/>
+    <app-champion-overview [summoner]="summoners()!"/>
+  </div>
   <app-match-history [summoner]="summoners()!"/>
 </div>

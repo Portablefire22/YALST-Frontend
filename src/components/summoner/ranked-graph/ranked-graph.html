@@ -1,0 +1,11 @@
+
+<div class="ranked-graph-background" id="ranked-graph-background">
+  <div class="ranked-graph" id="ranked-graph">
+    <div class="graph-container">
+      @if (rankHistory().length > 0) {
+        <ag-charts [options]="options"></ag-charts>
+      }
+    </div>
+    <button class="btn" id="last-button" (click)="OnButtonClick()">Show All</button>
+  </div>
+</div>

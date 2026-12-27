@@ -22,7 +22,9 @@ export class SummonerProfileInfo {
   ngOnChanges() {
     const r = this.rank$();
     if (r !== null){
-      this.rank.set(RankDto.toRankedString(r!));
+      var str = RankDto.toRankedString(r!);
+      if (r.queueType == "RANKED_FLEX_SR") str += " (Flex)";
+      this.rank.set(str);
       this.lp.set(r.leaguePoints);
     }
   }
