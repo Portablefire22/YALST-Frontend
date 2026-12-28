@@ -51,7 +51,9 @@ export class RankDto {
 
   public static TotalLp(rank: RankDto): number {
     let tier = this.TierToNumber(rank.tier);
-    if (tier > 7) tier = 7;
+    if (tier > 7) {
+      return (7 * 400) + rank.leaguePoints;
+    }
     return (tier * 400) + ((rank.rank - 1) * 100) + rank.leaguePoints
   }
 
