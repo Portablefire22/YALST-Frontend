@@ -72,7 +72,8 @@ export class RankedGraph {
       height: (ele.clientHeight * 0.8) - button.clientHeight,
       theme: {
         params: {
-          textColor: 'var(--text)'
+          textColor: 'var(--text)',
+          backgroundColor: 'var(--background-color)',
         }
       },
       background: {
