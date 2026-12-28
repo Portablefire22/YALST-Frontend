@@ -93,7 +93,10 @@ export class RankedGraph {
           interval: {
             step: 100
           }
-        }
+        },
+        x: {
+          reverse: true,
+        },
       },
 
       series: [
