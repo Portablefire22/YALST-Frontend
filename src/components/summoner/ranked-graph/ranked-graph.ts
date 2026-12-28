@@ -50,12 +50,12 @@ export class RankedGraph {
     const ele = document.querySelector("#ranked-graph") as HTMLElement;
     const back = document.querySelector("#ranked-graph-background") as HTMLElement;
     var history = this.rankHistory();
-    if (history.length == 0) {
+    if (history.length < 1) {
       back.style.display = "none";
       return;
     }
 
-    ele.style.display = "";
+    back.style.display = "";
     if (this.last100) history = history.slice(-100);
 
     for (const rankDto of history) {
