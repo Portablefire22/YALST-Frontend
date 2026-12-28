@@ -48,9 +48,10 @@ export class RankedGraph {
 
   public OnChange() {
     const ele = document.querySelector("#ranked-graph") as HTMLElement;
+    const back = document.querySelector("#ranked-graph-background") as HTMLElement;
     var history = this.rankHistory();
     if (history.length == 0) {
-      ele.style.display = "none";
+      back.style.display = "none";
       return;
     }
 
